@@ -1,0 +1,75 @@
+{% extends 'Layout.html' %}
+{% block layout %}
+{% if user == 0%}
+<li><a href="/register">הרשמה</a></li>
+{%else%}
+{% if user.isBuyer%}
+<li><a href="/buyer">דירות למכירה</a></li>
+ <li><a href="/logOut">יציאה</a></li>
+{%else%}
+<li><a href="/saller">הדירות שלי</a></li>
+ <li><a href="/logOut">יציאה</a></li>
+
+
+{%endif%}
+{%endif%}
+{% endblock %}
+ {% block project %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+
+ <link href="{% static 'bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+
+</head>
+<body>
+
+
+
+<div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+  </div>
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="{%static 'picture/אהרון טיטינגר אדריכלים - אדריכלות, עיצוב פנים, ליווי פרויקטים.jpg'%}" class="d-block w-100" alt="...">
+<!--      <img src="{%static 'picture/אהרון טיטינגר אדריכלים - אדריכלות, עיצוב פנים, ליווי פרויקטים (2).jpg'%}" class="d-block w-100" alt="...">-->
+      <div class="carousel-caption d-none d-md-block" style="color:black">
+        <h1>הבית הבא שלך מתחיל כאן </h1>
+        <h5>האתר שלנו מציע לך פתרונות נוחים, מאובטחים וממוקדים לחיפוש דירות בכל רחבי הארץ. אנו מספקים מידע מפורט, שירות אישי ומערכת חיפוש מתקדמת כדי לעזור לך למצוא את הדירה המושלמת.</h5>
+      </div>
+    </div>
+    <div class="carousel-item">
+       <img src="{%static 'picture/image (4).png'%}" class="d-block w-100" alt="...">
+      <div class="carousel-caption d-none d-md-block" style="color:black">
+        <h1>הדרך הקלה ביותר למכור את הדירה שלך</h1>
+        <h5>הפרסום אצלנו מבטיח חשיפה רחבה ולקוחות פוטנציאליים מכלל האזורים. עם מערכת ניהול פשוטה, תמיכה טכנית מקצועית ושירות אישי, אנו מבטיחים שהדירה שלך תימכר במהרה ובתנאים הטובים ביותר.</h5>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="{%static 'picture/489f963a-96bf-4109-82f4-4ae5438e7bec.jpeg'%}" class="d-block w-100" alt="...">
+      <div class="carousel-caption d-none d-md-block" style="color:black">
+        <h1>מצא את הדירה שלך בקלות ובמהירות</h1>
+        <h5>באמצעות הכלים המתקדמים שלנו, תוכל לסנן תוצאות לפי קריטריונים אישיים ולמצוא דירות שמתאימות בדיוק למה שאתה מחפש. אצלנו, כל חיפוש הוא אישי וממוקד - כי כל לקוח חשוב לנו.</h5>
+      </div>
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+</body>
+<script src="{% static 'bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+</html>
+{% endblock %}

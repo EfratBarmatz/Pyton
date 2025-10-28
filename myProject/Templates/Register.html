@@ -1,0 +1,131 @@
+{% extends 'Layout.html' %}
+{% block layout %}<li><a href="/register">הרשמה</a></li>
+ {% endblock %}
+
+{% block project %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+      {% load static %}
+    <link rel="stylesheet" href="{% static 'css/1.css' %}">
+    <style>
+
+
+    body {
+        padding: 0;
+        color: #333;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+
+        display: flex;
+
+
+        margin: 0;
+        background-color: #f4f4f4;
+    }
+
+    .container {
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 400px;
+        box-sizing: border-box;
+        margin-top: 80px;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 10px;
+        font-size: 28px;
+    }
+
+    input[type="text"], input[type="password"], input[type="email"], input[type="tel"] {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 14px;
+    }
+
+    button {
+        width: 100%;  /* הכפתור לא יהיה על כל רוחב הטופס */
+        padding: 12px 20px;  /* הוספתי padding יותר קטן כדי שיהיה יותר אסתטי */
+        background-color: #e52e71;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        margin: 50px auto;  /* מרכז את הכפתור */
+    }
+
+    button:hover {
+        background-color: #c34271;
+    }
+
+    .error {
+        color: red;
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    .link {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .link a {
+        color: #007bff;
+        text-decoration: none;
+    }
+
+    .link a:hover {
+        text-decoration: underline;
+    }
+
+
+
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Register</h2>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="mb-3">
+                    <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="error">
+                            {% for error in field.errors %}
+                                <p>{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button type="submit">Register</button>
+        </form>
+
+        <div class="link">
+            <p>Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+        </div>
+    </div>
+
+</body>
+</html>
+{% endblock %}

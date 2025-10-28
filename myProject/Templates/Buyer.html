@@ -1,0 +1,110 @@
+{% extends 'Layout.html' %}
+{% block layout %} <li><a href="/logOut">יציאה</a> </li>
+{% endblock %}
+{% block project %}
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <title>דירות למכירה</title>
+        {% load static %}
+     <link href="{% static 'Bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/1.css' %}">
+
+</head>
+<body>
+    <section class="hero">
+        <h1>מצא את הבית שלך בקלות</h1>
+        <p>חיפוש דירות לקנייה בכל מקום ובכל מחיר</p>
+        <form class="search-form" method="post">
+            {% csrf_token %}
+            <div>
+                <input type="text" name="city" placeholder="עיר">
+                <input type="number" name="floor" placeholder="קומה">
+                <input type="number" name="price" placeholder="מחיר">
+                <button type="submit">חפש</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="properties">
+        <h2>דירות למכירה</h2>
+        <div class="property-list">
+            {% for item in apartments_with_images %}
+
+
+                <div class="property-card">
+                    <div id="carouselExampleCaptions{{ forloop.counter }}" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+
+                        <div class="carousel-indicators">
+                            {% for image in item.images %}
+                                <button type="button" data-bs-target="#carouselExampleCaptions{{ forloop.counter }}" data-bs-slide-to="{{ forloop.counter0 }}" class="{% if forloop.first %}active{% endif %}" aria-current="true" aria-label="Slide {{ forloop.counter }}"></button>
+                            {% endfor %}
+                        </div>
+
+                        <div class="carousel-inner">
+                            {% for image in item.images %}
+                                <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                                    <img src="{{ image.image.url }}" class="d-block w-100 buyerandsaller" alt="Apartment image" onclick="openLightbox('{{ image.image.url }}')">
+                                </div>
+                            {% endfor %}
+                        </div>
+
+
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions{{ forloop.counter }}" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions{{ forloop.counter }}" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+
+
+
+
+
+                    <h3>דירה ב{{ item.apartment.city }} {{ item.apartment.neighborhood }} {{ item.apartment.street }}</h3>
+                    <p>קומה {{ item.apartment.floor }} , {{ item.apartment.numRooms }} חדרים</p>
+
+                    <div class="price-info">
+                        <p>מחיר: <span>{{ item.apartment.price }}</span> ש"ח</p>
+                        {% if item.apartment.isMediation %}
+                            <p>בנוסף יש דמי תיווך</p>
+                        {% else %}
+                            <p>הדירה ללא דמי תיווך</p>
+                        {% endif %}
+                    </div>
+
+                    <a href="{% url 'apply' item.apartment.id %}" class="apply-button">שלח פניה</a>
+
+
+                </div>
+            {%empty%}
+            <div>אין דירות זמינות למכירה</div>
+            {% endfor %}
+        </div>
+    </section>
+
+
+    <div id="lightbox">
+        <span onclick="closeLightbox()">X</span>
+        <img id="lightbox-image" class="lightbox-image">
+    </div>
+<script src="{% static 'bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+    <script>
+
+        function openLightbox(imageUrl) {
+            document.getElementById("lightbox").style.display = "flex";
+            document.getElementById("lightbox-image").src = imageUrl;
+        }
+
+        function closeLightbox() {
+            document.getElementById("lightbox").style.display = "none";
+        }
+    </script>
+</body>
+</html>
+{% endblock %}

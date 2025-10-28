@@ -1,0 +1,171 @@
+{% extends 'Layout.html' %}
+{% block layout %}<li><a href="/buyer">חזרה לדירות</a></li>
+ {% endblock %}
+{% block project %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>שליחת הודעה בין קונה למוכר</title>
+  {% load static %}
+    <link rel="stylesheet" href="{% static 'css/1.css' %}">
+    <!-- הוספת סגנונות CSS -->
+    <style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        position: relative;
+    }
+
+    .container {
+        background-color: #ffffff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 600px;
+        margin-top:35%;
+        margin-bottom:15%;
+    }
+
+    h1 {
+        text-align: center;
+        color: #333;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 16px;
+        color: #333;
+        margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 150px;
+    }
+
+    button {
+        background-color: #e52e71;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 4px;
+        width: 100%;
+    }
+
+    button:hover {
+        background-color: #e52e71;
+    }
+
+    /* עיצוב טוסטר חדש */
+    .toast {
+        position: fixed;
+        bottom: 50%; /* ממוקם במרכז המסך */
+        left: 50%;
+        transform: translateX(-50%); /* ממקם את הטוסטר בדיוק במרכז */
+        background-color: #c34271; /* צבע כחול רך */
+        color: white;
+        padding: 20px 50px;  /* גודל גדול יותר */
+        border-radius: 25px;  /* קצוות מעוגלים */
+        font-size: 20px;
+        font-weight: bold;
+        display: none;
+        opacity: 0;
+        transition: opacity 1s ease, transform 1s ease; /* אנימציה רכה */
+        z-index: 9999;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2); /* הצללה רכה */
+        text-align: center; /* טקסט במרכז */
+    }
+
+    .toast.show {
+        display: block;
+        opacity: 1;
+        transform: translateY(-30px); /* התעופה למעלה בצורה נעימה */
+    }
+
+    .toast.hide {
+        opacity: 0;
+        transform: translateY(30px); /* הטוסטר יזוז למטה בצורה עדינה */
+    }
+
+    .toast.error {
+        background-color: #f44336; /* צבע אדום רך לשגיאות */
+    }
+</style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>שלח הודעה למוכר</h1>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="message">הודעה</label>
+                {{ form.message }}
+            </div>
+            <button type="submit">שלח הודעה</button>
+        </form>
+    </div>
+
+    <!-- כאן תוצג הודעת הצלחה או שגיאה -->
+    <div id="toast" class="toast">
+        <!-- הטוסטר יוצג כאן -->
+    </div>
+
+    <script>
+    function showToast(message, isError) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.add('show');  // הצגת הטוסטר
+
+        if (isError) {
+            toast.classList.add('error');
+        }
+
+        // אחרי 3 שניות, נגרום לו להיעלם על ידי הוספת הקלאס "hide"
+        setTimeout(() => {
+            toast.classList.add('hide');  // להעלים את הטוסטר בצורה חלקה
+        }, 3000); // זה קורה אחרי 3 שניות
+
+        // לאחר סיום האנימציה, נסיר את הקלאס "show" ו-"hide"
+        setTimeout(() => {
+            toast.classList.remove('show', 'hide');
+            window.location.href = "/buyer"; // זה יפנה לאזור המשתמש או לאן שתרצה
+        }, 3500); // זה קורה לאחר 3.5 שניות (כדי להמתין עד סיום האנימציה)
+    }
+
+    {% if messages %}
+        {% for message in messages %}
+            const messageText = "{{ message|escapejs }}";
+            const isError = "{{ message.tags }}" === "error";
+            showToast(messageText, isError);
+        {% endfor %}
+    {% endif %}
+</script>
+</body>
+</html>
+{% endblock %}

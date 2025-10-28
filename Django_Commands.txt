@@ -1,0 +1,218 @@
+Lesson1: 
+1. Create Django Project:
+	django-admin startproject Web1
+2. Run Project
+	python manage.py runserver
+   Run Project at specific port (e.g: 5000)
+	python manage.py runserver 5000
+
+Lesson2:
+3. Create Application:
+	option 1:
+		django-admin startapp App1
+	option 2:
+		python manage.py startapp App1
+4. connect App to Project
+	in settings.py :
+	INSTALLED_APPS = [
+		....
+	    "App1"
+	]
+5. include App in URLs
+	inside project's urls.py:
+
+	from django.urls import path, include
+	urlpatterns = [
+		.....
+	   	path("App1/", include('App1.urls'))
+	]
+6. create path using function join
+	import os
+	p1 = "C:\temp"
+	p2 = "abc"
+	os.path.join(p1,p2)
+7. Create Templates folder and define in settings.py
+	TEMPLATES = [
+    	{
+        	....
+        "DIRS": [os.path.join(BASE_DIR, 'Templates')],
+		....
+    		},
+	]
+8. use render function to return HttpResponse (use template.html)
+	in views.py:
+	from django.shortcuts import render
+	def view_name(request):
+		....
+		return render(request, 'TemplateName.html')
+
+9. use render function with parameters to return HttpResponse
+	in views.py:
+	from django.shortcuts import render
+	def view_name(request):
+		....
+     		data = {
+            		'id':id
+        	}
+	        return render(request,'Details.html', data)
+Lesson3:
+10. Template Tags - For, If..else
+	{% for item in items %}
+	    {% if  item == 3  %}
+        	<h3 style="color:red">{{item}}</h3>
+	    {% else %}
+        	<h3>{{item}}</h3>
+	    {% endif %}
+	{% endfor %}
+
+11. Url Tag
+	in urls.py set the name to a specific url:
+	path('studebt/<str:tz>', views.ShowStudent, name='student_details')
+	in html file:
+	<a href="{% url 'student_details' tz=s.1 %}">{{s.1}}</a>
+
+Lesson4:
+12. Static Files
+	- create a folder for static files e.g: Resources
+	- in settings.py add 
+	STATICFILES_DIRS = [
+	        BASE_DIR / 'Resources'
+    	]
+	- in html file:
+		add at the beginning of file : {% load static %}
+		refer to the file by using: <img src="{% static 'Images/mickey.jpeg' %}"/>
+
+13. Using Bootstrap:
+	- add to the project a directory for Bootstrap under your static files location (e.g: Resources)
+	- in html file:
+		* add at the beginning of file : {% load static %}
+		* inside the head tag:
+			    <link href="{% static 'Bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+			    <script src="{% static 'Bootstrap/js/bootstrap.min.js' %}"></script>
+
+14. Inherit from a layout file:
+ 	- create a layout file (a pure and correct html). places that can be different across files add a placeholder by adding the following Django tag:
+		{% block abcd %} {% endblock %}
+		note: a layout file can contains multiple blocks.
+	- create the html file -> should be an empty file
+		* at the beginning of the file add {% extends 'layout.html' %}
+		* implement the placeholders by adding html code inside the tags {% block abcd %} {% endblock %}
+
+15. Use Html component:
+	- create an html file that contains all the tags for creating a component (e.g: Carousel, Acordion etc...)
+ 	- in the html file that you want to render add django tag {% include 'component.html' %}
+
+
+Lesson5:
+16. Admin user:
+	- Apply Django migrations, run:
+		python manage.py migrate
+	- create Super user, run:
+		python manage.py createsuperuser
+17. Create Model
+	- create a class for your model in file: models.py
+	- run: python manage.py makemigrations (this will create a new migration file under folder migrations - DON'T DELETE ANY FILE)
+	- if all is ok , run : python manage.py migrate ( this wil create table in DB)
+	- if you want to see the table in the admin site, register your model in file admin.py: admin.site.register(models.Person) [don't forget from . import models ]  
+
+
+Lesson6:
+18. Opening a shell for testing "querying the model":
+	- python manage.py shell
+
+19. DB Relationship
+	- Many-To-One:
+		class Teacher(models.Model):
+			some fields.....
+		
+		class Course(models.Model):
+			some fields...
+			teacher = models.ForeignKey(Teacher, on_delete=models.DO_NOTHING)
+			
+	- One-To-One:
+		class Person(models.Model):
+			some fields....
+			
+		class Teacher(models.Model):
+			some fields....
+			person = models.OneToOneField(Person, on_delete=models.CASCADE, primary_key=True)
+			
+	- Many-To-Many:
+		class Student(models.Model):
+			some fields....
+		class Course(models.Model):
+			some fields....
+			student = models.ManyToManyField(Student) 
+			
+	- Many-To-Many with extra info:
+		class Student(models.Model):
+			some fields....
+		class Course(models.Model):
+			some fields....
+			student = models.ManyToManyField(Student, through="StudentGrade") 
+		class StudentGrade(models.Model):
+			student = models.ForeignKey(Student, on_delete=models.DO_NOTHING)
+			course = models.ForeignKey(Course, on_delete=models.DO_NOTHING)
+			some extra fields....
+
+Lesson7:
+	- Forms(part 1):
+	in the html file:
+		* add a html tag <form>
+		* the method should be POST
+		* don't forget to add the csrf_token Django tag
+		
+		<form method="post">
+			{% csrf_token %}
+			<input type="text" placeholder="enter tz" name="stz">
+			<input type="text" placeholder="enter name" name="sname">
+			<button type="submit">Save</button>
+		</form>
+	
+	in the Views.py file:
+		* check that the request is a POST request
+		* get the variables from the request payload
+		* if we save multiple records to DB, ensure the transaction is atomic
+		
+		if request.method == 'POST':
+			tz = request.POST.get('stz')
+			name = request.POST.get('sname')
+
+			p = Person(tz = tz, name=name)
+			s = Student(person=p, is_active =True)
+			with transaction.atomic():
+				p.save()
+				s.save()
+
+Lesson9:
+	Media FILES:
+	1. in settings.py add:
+		MEDIA_URL = '/media/'
+		MEDIA_ROOT = os.path.join(BASE_DIR, 'media') 	
+	2. in urls.py (the one under project) add:
+		from django.conf import settings
+		from django.conf.urls.static import static
+
+		urlpatterns = [
+    				....
+		]
+
+		if settings.DEBUG:
+		    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+	3. in models.py add an image field / file field
+		models.ImageField(upload_to='images/', blank=True, null=True)
+	   => Don't forget to migrate the changes to DB
+	4. in forms.py add the new field
+	5. in views.py add the following when you init the Form on a POST request:
+		student_form = StudentModelForm(request.POST, request.FILES)
+	6. in the html file:
+		<form method="post" enctype="multipart/form-data">
+		    {% csrf_token %}
+		    {{form.as_p}}
+		    <button type="submit">Save</button>
+		</form>
+
+** Django's IMPORTS **
+from django.http import HttpResponse
+from django.shortcuts import render
+from django.db import transaction
